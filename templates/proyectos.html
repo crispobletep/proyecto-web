@@ -42,7 +42,9 @@
             <article id="proyecto-{{ proyecto.slug }}" class="project-card project-card-catalog" data-project-category="{{ proyecto.sector }}">
                 <div class="project-image">
                     {% if proyecto.imagen %}
-                    <img src="{{ proyecto.imagen.url }}" alt="{{ proyecto.alt_imagen }}" loading="lazy">
+                    <button type="button" class="project-image-open" data-gallery-open aria-label="Ver fotos de {{ proyecto.nombre }}">
+                        <img src="{{ proyecto.imagen.url }}" alt="{{ proyecto.alt_imagen }}" loading="lazy">
+                    </button>
                     {% else %}
                     <div class="project-image-placeholder" role="img" aria-label="Imagen de {{ proyecto.nombre }} pendiente de publicación">
                         <span aria-hidden="true">▤</span>
@@ -94,11 +96,6 @@
                         {% endif %}
                     </dl>
                     <div class="project-actions">
-                        {% if proyecto.imagenes.all %}
-                        <button type="button" class="project-gallery-open" data-gallery-open aria-label="Ver galería de {{ proyecto.nombre }}">
-                            Ver galería <span aria-hidden="true">({{ proyecto.imagenes.count|add:1 }} fotos)</span>
-                        </button>
-                        {% endif %}
                         <a href="{% url 'contacto' %}?proyecto={{ proyecto.slug|urlencode }}">Cotizar un proyecto similar <span aria-hidden="true">→</span></a>
                         {% if proyecto.url_referencia %}
                         <a href="{{ proyecto.url_referencia }}" target="_blank" rel="noopener noreferrer">Ver referencia oficial <span aria-hidden="true">↗</span></a>
@@ -108,14 +105,12 @@
                         {% endif %}
                     </div>
                 </div>
-                {% if proyecto.imagenes.all %}
                 <div class="project-gallery-data" hidden>
                     {% if proyecto.imagen %}<span data-gallery-item data-src="{{ proyecto.imagen.url }}" data-alt="{{ proyecto.alt_imagen }}"></span>{% endif %}
                     {% for imagen in proyecto.imagenes.all %}
                     <span data-gallery-item data-src="{{ imagen.imagen.url }}" data-alt="{{ imagen.texto_alternativo|default:proyecto.nombre }}"></span>
                     {% endfor %}
                 </div>
-                {% endif %}
             </article>
             {% empty %}
             <div class="projects-empty-state">

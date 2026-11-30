@@ -20,9 +20,27 @@
             <p><strong>{{ empresa_info.nombre_comercial }}</strong> desarrolla soluciones para proyectos comerciales, corporativos y de infraestructura, junto con la venta de materiales para la construcción. Buscamos acompañar a nuestros clientes desde el levantamiento de sus necesidades hasta la implementación, priorizando seguridad, calidad, comunicación y cumplimiento.</p>
         </div>
 
-        <dl class="company-facts" aria-label="Datos de la empresa">
-            <div><dt>Dirección</dt><dd><a href="{{ empresa_info.mapa_url }}" target="_blank" rel="noopener noreferrer">{{ empresa_info.direccion }}</a></dd></div>
-        </dl>
+        <section class="company-projects" aria-labelledby="company-projects-title">
+            <div class="company-projects-heading">
+                <div>
+                    <span class="section-tag">ESPACIOS Y DETALLES</span>
+                    <h2 id="company-projects-title">Interiores de nuestros proyectos</h2>
+                </div>
+                <div class="company-projects-controls" aria-label="Controles del carrusel de proyectos">
+                    <button type="button" data-company-project-previous aria-label="Ver proyecto anterior">‹</button>
+                    <button type="button" data-company-project-next aria-label="Ver proyecto siguiente">›</button>
+                </div>
+            </div>
+            <div class="company-projects-track" id="company-projects-track" tabindex="0" aria-label="Imágenes de proyectos destacados">
+                {% for imagen in imagenes_empresa %}
+                <div class="company-project-slide">
+                    <img src="{{ imagen.imagen.url }}" alt="" loading="lazy">
+                </div>
+                {% empty %}
+                <p class="company-projects-empty">Pronto compartiremos imágenes de espacios interiores.</p>
+                {% endfor %}
+            </div>
+        </section>
 
         <div class="values-grid">
             <article class="value-card"><span class="value-number">01</span><h3>Nuestra misión</h3><p>Entregar soluciones eléctricas y electrónicas eficientes, seguras y de calidad, adaptadas a los requerimientos de cada proyecto, aportando confianza y continuidad a las operaciones de nuestros clientes.</p></article>

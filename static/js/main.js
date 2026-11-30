@@ -305,6 +305,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    const companyProjectsTrack = document.querySelector("#company-projects-track");
+    if (companyProjectsTrack) {
+        const companyProjects = companyProjectsTrack.closest(".company-projects");
+        const scrollProjects = (direction) => {
+            const slide = companyProjectsTrack.querySelector(".company-project-slide");
+            if (!slide) return;
+            const gap = parseFloat(getComputedStyle(companyProjectsTrack).columnGap) || 0;
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            companyProjectsTrack.scrollBy({
+                left: direction * (slide.getBoundingClientRect().width + gap),
+                behavior: reducedMotion ? "auto" : "smooth",
+            });
+        };
+        companyProjects?.querySelector("[data-company-project-previous]")
+            ?.addEventListener("click", () => scrollProjects(-1));
+        companyProjects?.querySelector("[data-company-project-next]")
+            ?.addEventListener("click", () => scrollProjects(1));
+    }
+
     const galleryDialog = document.querySelector(".project-gallery-dialog");
     if (galleryDialog) {
         const galleryImage = galleryDialog.querySelector("[data-gallery-image]");

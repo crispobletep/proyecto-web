@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#071a35">
     <title>{% block titulo %}PH Servicios Eléctricos{% endblock %}</title>
     <link rel="icon" href="{% static 'img/logo-sin-marco.png' %}" type="image/png">
-    <link rel="stylesheet" href="{% static 'css/hola.css' %}?v=20261123-4">
+    <link rel="stylesheet" href="{% static 'css/hola.css' %}?v=20261125-1">
 </head>
 <body>
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -107,7 +107,8 @@
         <div class="container footer-grid">
             <div class="footer-company">
                 <a href="{% url 'inicio' %}" class="logo footer-logo" aria-label="Volver al inicio">
-                    <img src="{% static 'img/logo-sin-marco.png' %}" alt="PHM, proveedores y distribuidores de materiales eléctricos" width="383" height="193">
+                    <img src="{% static 'img/logo-footer-transparente.png' %}" alt="PHM, proveedores y distribuidores de materiales eléctricos" width="1767" height="890">
+                    <img class="footer-logo-letters" src="{% static 'img/logo-footer-transparente.png' %}" alt="" aria-hidden="true" width="1767" height="890">
                 </a>
                 <p class="footer-activity">{{ empresa_info.actividad }}</p>
             </div>
@@ -152,6 +153,6 @@
         </div>
     </footer>
 
-    <script src="{% static 'js/main.js' %}?v=20261118-1"></script>
+    <script src="{% static 'js/main.js' %}?v=20261125-1"></script>
 </body>
 </html>

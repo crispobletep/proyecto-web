@@ -11,6 +11,7 @@ from .forms import CotizacionForm, SERVICIOS
 
 from .models import (
     Categoria,
+    ImagenProyecto,
     Marca,
     Producto,
     Proyecto,
@@ -416,7 +417,24 @@ def inicio(request):
 
 
 def empresa(request):
-    return render(request, "empresa.html")
+    imagenes_empresa = ImagenProyecto.objects.filter(
+        proyecto__publicado=True,
+        imagen__in=(
+            "proyectos/edificio-froilan-lagos/galeria-02.jpeg",
+            "proyectos/edificio-froilan-lagos/galeria-03.jpeg",
+            "proyectos/edificio-froilan-lagos/galeria-05.jpeg",
+            "proyectos/edificio-froilan-lagos/galeria-09.jpeg",
+            "proyectos/edificios-mirador-azul/galeria-01.jpeg",
+            "proyectos/edificios-mirador-azul/galeria-02.jpeg",
+            "proyectos/torres-vicuna-mackenna-1-y-2/galeria-03.jpeg",
+            "proyectos/torres-vicuna-mackenna-1-y-2/galeria-11.jpeg",
+        ),
+    ).order_by("proyecto__nombre", "orden")
+    return render(
+        request,
+        "empresa.html",
+        {"imagenes_empresa": imagenes_empresa},
+    )
 
 
 def servicios(request):

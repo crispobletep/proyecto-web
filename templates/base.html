@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#071a35">
     <title>{% block titulo %}PH Servicios Eléctricos{% endblock %}</title>
     <link rel="icon" href="{% static 'img/logo-sin-marco.png' %}" type="image/png">
-    <link rel="stylesheet" href="{% static 'css/hola.css' %}?v=20261125-1">
+    <link rel="stylesheet" href="{% static 'css/hola.css' %}?v=20261130-1">
 </head>
 <body>
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -32,8 +32,11 @@
 
     <header class="header">
         <div class="container nav">
-            <a href="{% url 'inicio' %}" class="logo" aria-label="PH Servicios Eléctricos, inicio">
-                <img src="{% static 'img/logo-sin-marco.png' %}" alt="PHM, proveedores y distribuidores de materiales eléctricos" width="383" height="193">
+            <a href="{% url 'inicio' %}" class="logo" aria-label="PH Servicios Eléctricos, materiales eléctricos, inicio">
+                <span class="logo-emblem" aria-hidden="true">
+                    <img src="{% static 'img/logo-footer-transparente.png' %}" alt="" width="1767" height="1092">
+                </span>
+                <span class="nav-logo-text">Materiales<br>eléctricos</span>
             </a>
 
             <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-controls="main-navigation" aria-expanded="false">
@@ -106,10 +109,12 @@
         </section>
         <div class="container footer-grid">
             <div class="footer-company">
-                <a href="{% url 'inicio' %}" class="logo footer-logo" aria-label="Volver al inicio">
-                    <img src="{% static 'img/logo-footer-transparente.png' %}" alt="PHM, proveedores y distribuidores de materiales eléctricos" width="1767" height="890">
-                    <img class="footer-logo-letters" src="{% static 'img/logo-footer-transparente.png' %}" alt="" aria-hidden="true" width="1767" height="890">
+                <a href="{% url 'inicio' %}" class="logo footer-logo" aria-label="PH Servicios Eléctricos, volver al inicio">
+                    <span class="logo-emblem" aria-hidden="true">
+                        <img src="{% static 'img/logo-footer-transparente.png' %}" alt="" width="1767" height="1092">
+                    </span>
                 </a>
+                <p class="footer-logo-text">Proveedores y distribuidores de <strong>materiales eléctricos</strong></p>
                 <p class="footer-activity">{{ empresa_info.actividad }}</p>
             </div>
 

@@ -4646,25 +4646,66 @@ a {
     }
 }
 
-/* El logotipo conserva su nuevo tamaño frente a las reglas responsive previas. */
-.nav .logo { width: 158px; height: 72px; }
-.nav .logo img { height: 72px; max-width: 158px; }
-@media (max-width: 760px) {
-    .nav .logo { width: 132px; height: 62px; }
-    .nav .logo img { height: 62px; max-width: 132px; }
-}
-@media (max-width: 560px) {
-    .nav .logo { width: 116px; height: 56px; }
-    .nav .logo img { height: 56px; max-width: 116px; }
+/* Encuadre del emblema original dentro de su PNG transparente. */
+.nav .logo .logo-emblem,
+.footer-logo .logo-emblem {
+    position: relative;
+    display: block;
+    aspect-ratio: 1180 / 680;
+    overflow: hidden;
+    flex: none;
 }
 
-.footer-logo { position: relative; }
-.footer-logo img.footer-logo-letters {
+.nav .logo .logo-emblem img,
+.footer-logo .logo-emblem img {
     position: absolute;
-    inset: 0;
-    clip-path: inset(77% 0 0);
-    filter: brightness(0) invert(1);
-    pointer-events: none;
+    width: 149.75%;
+    height: auto;
+    max-width: none;
+    top: -31.47%;
+    left: -25.93%;
+}
+
+.nav .logo {
+    width: auto;
+    height: 72px;
+    gap: 8px;
+}
+
+.nav .logo-emblem { height: 100%; }
+
+.nav-logo-text {
+    color: var(--blue-dark);
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+@media (max-width: 760px) {
+    .nav .logo { height: 62px; }
+}
+@media (max-width: 560px) {
+    .nav .logo { height: 56px; }
+}
+
+.footer-logo {
+    width: min(225px, 100%);
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.footer-logo .logo-emblem { width: 100%; }
+
+.footer-company .footer-logo-text {
+    margin-bottom: 12px;
+    color: #fff;
+    font-size: .875rem;
+    line-height: 1.35;
+}
+
+.footer-logo-text strong {
+    display: block;
+    font-size: 1.125rem;
 }
 
 .company-project-slide::after { display: none; }

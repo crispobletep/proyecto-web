@@ -3998,6 +3998,71 @@ a {
     outline-offset: -3px;
 }
 
+.company-photo-carousel {
+    margin-bottom: 36px;
+}
+
+.company-photo-carousel .hero-carousel {
+    height: clamp(220px, 33vw, 420px);
+    border-radius: 12px;
+    background: var(--blue-dark);
+}
+
+.company-photo-carousel .hero-slide::before { content: none; }
+
+.company-photo-carousel .carousel-prev,
+.company-photo-carousel .carousel-next {
+    display: flex;
+    background: rgba(7, 26, 53, .78);
+}
+
+.company-photo-carousel .carousel-dots {
+    bottom: 12px;
+    padding: 10px;
+    border-radius: 20px;
+    background: rgba(7, 26, 53, .78);
+}
+
+.company-photo-carousel .carousel-dot {
+    height: 24px;
+    background: linear-gradient(currentColor, currentColor) center / 100% 4px no-repeat;
+    color: rgba(255, 255, 255, .65);
+}
+
+.company-photo-carousel .carousel-dot.active { color: #fff; }
+
+.company-photo-carousel button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.company-photo-logo {
+    background: #fff;
+}
+
+.company-photo-carousel .company-photo-logo img {
+    object-fit: contain;
+    padding: 0 48px 40px;
+}
+
+.company-carousel-pause {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(7, 26, 53, .78);
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .company-photo-carousel .hero-slide { transition: none; }
+    .company-carousel-pause { display: none; }
+}
+
 .company-projects {
     position: relative;
     margin: 0 0 58px;

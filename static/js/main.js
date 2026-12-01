@@ -85,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnNext = document.querySelector(".carousel-next");
     const btnPrev = document.querySelector(".carousel-prev");
     const carousel = document.querySelector(".hero-carousel");
+    const pauseButton = carousel?.querySelector("[data-carousel-pause]");
 
     if (slides.length > 0) {
         let currentSlide = 0;
@@ -116,7 +117,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function startAutoplay() {
             stopAutoplay();
-            if (reduceMotion.matches || totalSlides < 2 || document.hidden
+            if (pauseButton?.getAttribute("aria-pressed") === "true"
+                || reduceMotion.matches || totalSlides < 2 || document.hidden
                 || carousel?.matches(":hover") || carousel?.contains(document.activeElement)) return;
             timer = window.setInterval(() => {
                 updateCarousel((currentSlide + 1) % totalSlides);
@@ -138,6 +140,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 updateCarousel(index);
                 startAutoplay();
             });
+        });
+
+        pauseButton?.addEventListener("click", () => {
+            const paused = pauseButton.getAttribute("aria-pressed") !== "true";
+            pauseButton.setAttribute("aria-pressed", String(paused));
+            pauseButton.textContent = paused ? "▶" : "❚❚";
+            startAutoplay();
         });
 
         carousel?.addEventListener("mouseenter", stopAutoplay);

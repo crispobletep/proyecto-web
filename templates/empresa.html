@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block titulo %}Empresa | PH Servicios Eléctricos{% endblock %}
 {% block meta_description %}Conoce a {{ empresa_info.nombre_comercial }}, empresa de proyectos, montajes eléctricos y venta de materiales en Santiago.{% endblock %}
@@ -14,6 +15,27 @@
 
 <section class="company-section">
     <div class="container">
+        <div class="company-photo-carousel">
+            <div class="hero-carousel" role="region" aria-roledescription="carrusel" aria-label="Galería de Empresa">
+                <div class="hero-slide active" aria-hidden="false">
+                    <img src="{% static 'img/empresa-tablero-exterior.jpg' %}" alt="Técnico con casco revisando un tablero eléctrico exterior" decoding="async">
+                </div>
+                <div class="hero-slide" aria-hidden="true">
+                    <img src="{% static 'img/empresa-mantenimiento.jpg' %}" alt="Técnico frente a un gabinete eléctrico durante una revisión" decoding="async">
+                </div>
+                <div class="hero-slide company-photo-logo" aria-hidden="true">
+                    <img src="{% static 'img/logo-footer-transparente.png' %}" alt="PH Servicios Eléctricos, proveedores y distribuidores de materiales eléctricos" width="1767" height="1092" decoding="async">
+                </div>
+                <button class="company-carousel-pause" type="button" data-carousel-pause aria-pressed="false" aria-label="Pausar avance automático">❚❚</button>
+                <button class="carousel-prev" type="button" aria-label="Foto anterior">❮</button>
+                <button class="carousel-next" type="button" aria-label="Foto siguiente">❯</button>
+                <div class="carousel-dots" role="group" aria-label="Elegir foto">
+                    <button class="carousel-dot active" type="button" aria-label="Tablero eléctrico exterior" aria-current="true"></button>
+                    <button class="carousel-dot" type="button" aria-label="Mantenimiento eléctrico"></button>
+                    <button class="carousel-dot" type="button" aria-label="Logo de PH Servicios Eléctricos"></button>
+                </div>
+            </div>
+        </div>
         <div class="company-intro">
             <span class="section-tag">QUIÉNES SOMOS</span>
             <h2>Comprometidos con la calidad y el servicio</h2>
